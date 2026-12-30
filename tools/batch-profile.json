@@ -1,0 +1,63 @@
+{
+  "version": "1.0.0",
+  "sourceVersion": "calculator-kit-1.0.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "IE-PWR-AMOUNT-001: Exact EUR cents parser (0.00..600.00 EUR) rejecting commas, sub-cent precision, and negatives",
+      "regional": true
+    },
+    "annualKwhField": {
+      "kind": "field",
+      "basis": "IE-PWR-FIELD-KWH-001: annualKwh accepts 0..30000 kWh and retracts selectedDisplayAnnualCents on invalid input",
+      "regional": true
+    },
+    "standingAnnualEurField": {
+      "kind": "field",
+      "basis": "IE-PWR-FIELD-STANDING-001: standingAnnualEur accepts 0.00..600.00 EUR/yr",
+      "regional": true
+    },
+    "flatRateCentsField": {
+      "kind": "field",
+      "basis": "IE-PWR-FIELD-FLAT-001: flatRateCents accepts 10.00..70.00 c/kWh",
+      "regional": true
+    },
+    "cashbackEurField": {
+      "kind": "field",
+      "basis": "IE-PWR-FIELD-CASHBACK-001: cashbackEur accepts 0..400 EUR",
+      "regional": true
+    },
+    "nightPctField": {
+      "kind": "field",
+      "basis": "IE-PWR-FIELD-NIGHTPCT-001: nightPct accepts 0..100% and rejects nightPct+evBoostPct>100",
+      "regional": true
+    },
+    "planWinnerCrossover": {
+      "kind": "boundary",
+      "basis": "IE-PWR-BOUNDARY-PLAN-CROSSOVER: Load profile shifts winner across all 3 Irish plans: Daytime WFH (Flat 0) -> Standard Night (Smart TOU 1) -> EV Boost (Smart EV 2)",
+      "regional": true
+    },
+    "year1CashbackVsYear2Cliff": {
+      "kind": "boundary",
+      "basis": "IE-PWR-BOUNDARY-CASHBACK-CLIFF: Year-1 Welcome Cashback deducts €150 from Year-1 net bill while Year-2 Ongoing reverts to full tariff",
+      "regional": true
+    }
+  }
+}

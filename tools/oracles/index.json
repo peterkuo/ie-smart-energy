@@ -1,0 +1,1330 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "ie-smart-energy",
+  "cases": [
+    {
+      "id": "IE-01-URBAN-AVG-Y1-TOU",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ie-cru-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "CRU2026107-PSO-6.67",
+        "REVENUE-IE-9PCT-VAT",
+        "CRU-4200KWH-URBAN"
+      ],
+      "input": {
+        "selectedPlan": "tou",
+        "billHorizon": "year1",
+        "annualKwh": "4200",
+        "standingAnnualEur": "268.00",
+        "flatRateCents": "33.50",
+        "cashbackEur": "150",
+        "touDayRateCents": "34.50",
+        "touNightRateCents": "18.50",
+        "nightPct": "25",
+        "evBoostPct": "0"
+      },
+      "expected": {
+        "dayPct": "60",
+        "peakPct": "15",
+        "touNightTotalPct": "25",
+        "touAvgRateHc": "3155",
+        "evAvgRateHc": "3330",
+        "selectedAvgRateHc": "3155",
+        "effectiveAllInRateHc": "3452",
+        "selectedUnitCents": "132510",
+        "fixedAnnualInclCents": "27467",
+        "flatDisplayAnnualCents": "153167",
+        "touDisplayAnnualCents": "144977",
+        "evDisplayAnnualCents": "152327",
+        "selectedYear2Cents": "159977",
+        "selectedYear1Cents": "144977",
+        "selectedDisplayAnnualCents": "144977",
+        "selectedDisplayMonthlyCents": "12081",
+        "selectedExclVatCents": "146768",
+        "selectedVatCents": "13209",
+        "selectedEffectiveCashbackCents": "15000",
+        "cheapestAnnualCents": "144977",
+        "cheapestMonthlyCents": "12081",
+        "runnerUpAnnualCents": "152327",
+        "savingsVsRunnerUpCents": "7350",
+        "selectedVsCheapestCents": "0",
+        "cheapestCode": "1"
+      },
+      "derivation": [
+        "Standard CRU 4,200 kWh Urban household Year-1 net after €150 cashback; Smart TOU wins."
+      ]
+    },
+    {
+      "id": "IE-02-URBAN-AVG-Y2-TOU",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ie-cru-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "CRU2026107-PSO-6.67",
+        "REVENUE-IE-9PCT-VAT"
+      ],
+      "input": {
+        "selectedPlan": "tou",
+        "billHorizon": "year2",
+        "annualKwh": "4200",
+        "standingAnnualEur": "268.00",
+        "flatRateCents": "33.50",
+        "cashbackEur": "150",
+        "touDayRateCents": "34.50",
+        "touNightRateCents": "18.50",
+        "nightPct": "25",
+        "evBoostPct": "0"
+      },
+      "expected": {
+        "dayPct": "60",
+        "peakPct": "15",
+        "touNightTotalPct": "25",
+        "touAvgRateHc": "3155",
+        "evAvgRateHc": "3330",
+        "selectedAvgRateHc": "3155",
+        "effectiveAllInRateHc": "3809",
+        "selectedUnitCents": "132510",
+        "fixedAnnualInclCents": "27467",
+        "flatDisplayAnnualCents": "168167",
+        "touDisplayAnnualCents": "159977",
+        "evDisplayAnnualCents": "167327",
+        "selectedYear2Cents": "159977",
+        "selectedYear1Cents": "144977",
+        "selectedDisplayAnnualCents": "159977",
+        "selectedDisplayMonthlyCents": "13331",
+        "selectedExclVatCents": "146768",
+        "selectedVatCents": "13209",
+        "selectedEffectiveCashbackCents": "15000",
+        "cheapestAnnualCents": "159977",
+        "cheapestMonthlyCents": "13331",
+        "runnerUpAnnualCents": "167327",
+        "savingsVsRunnerUpCents": "7350",
+        "selectedVsCheapestCents": "0",
+        "cheapestCode": "1"
+      },
+      "derivation": [
+        "Ongoing Year-2 bill without €150 cashback shows renewal rate clearly."
+      ]
+    },
+    {
+      "id": "IE-03-WFH-DAYTIME-FLAT-WINS",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ie-cru-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "CRU-SMART-VS-FLAT"
+      ],
+      "input": {
+        "selectedPlan": "flat",
+        "billHorizon": "year1",
+        "annualKwh": "4000",
+        "standingAnnualEur": "268.00",
+        "flatRateCents": "33.50",
+        "cashbackEur": "150",
+        "touDayRateCents": "34.50",
+        "touNightRateCents": "18.50",
+        "nightPct": "10",
+        "evBoostPct": "0"
+      },
+      "expected": {
+        "dayPct": "75",
+        "peakPct": "15",
+        "touNightTotalPct": "10",
+        "touAvgRateHc": "3395",
+        "evAvgRateHc": "3585",
+        "selectedAvgRateHc": "3350",
+        "effectiveAllInRateHc": "3662",
+        "selectedUnitCents": "134000",
+        "fixedAnnualInclCents": "27467",
+        "flatDisplayAnnualCents": "146467",
+        "touDisplayAnnualCents": "148267",
+        "evDisplayAnnualCents": "155867",
+        "selectedYear2Cents": "161467",
+        "selectedYear1Cents": "146467",
+        "selectedDisplayAnnualCents": "146467",
+        "selectedDisplayMonthlyCents": "12206",
+        "selectedExclVatCents": "148135",
+        "selectedVatCents": "13332",
+        "selectedEffectiveCashbackCents": "15000",
+        "cheapestAnnualCents": "146467",
+        "cheapestMonthlyCents": "12206",
+        "runnerUpAnnualCents": "148267",
+        "savingsVsRunnerUpCents": "1800",
+        "selectedVsCheapestCents": "0",
+        "cheapestCode": "0"
+      },
+      "derivation": [
+        "Daytime WFH (75% day, 15% peak, 10% night) makes 24-Hr Flat (33.50c) beat Smart TOU (33.95c)."
+      ]
+    },
+    {
+      "id": "IE-04-RURAL-HOME-DG2",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ie-cru-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "ESB-RURAL-DG2-STANDING"
+      ],
+      "input": {
+        "selectedPlan": "tou",
+        "billHorizon": "year1",
+        "annualKwh": "5200",
+        "standingAnnualEur": "338.00",
+        "flatRateCents": "33.50",
+        "cashbackEur": "150",
+        "touDayRateCents": "34.50",
+        "touNightRateCents": "18.50",
+        "nightPct": "28",
+        "evBoostPct": "0"
+      },
+      "expected": {
+        "dayPct": "57",
+        "peakPct": "15",
+        "touNightTotalPct": "28",
+        "touAvgRateHc": "3107",
+        "evAvgRateHc": "3279",
+        "selectedAvgRateHc": "3107",
+        "effectiveAllInRateHc": "3481",
+        "selectedUnitCents": "161564",
+        "fixedAnnualInclCents": "34467",
+        "flatDisplayAnnualCents": "193667",
+        "touDisplayAnnualCents": "181031",
+        "evDisplayAnnualCents": "189975",
+        "selectedYear2Cents": "196031",
+        "selectedYear1Cents": "181031",
+        "selectedDisplayAnnualCents": "181031",
+        "selectedDisplayMonthlyCents": "15086",
+        "selectedExclVatCents": "179845",
+        "selectedVatCents": "16186",
+        "selectedEffectiveCashbackCents": "15000",
+        "cheapestAnnualCents": "181031",
+        "cheapestMonthlyCents": "15086",
+        "runnerUpAnnualCents": "189975",
+        "savingsVsRunnerUpCents": "8944",
+        "selectedVsCheapestCents": "0",
+        "cheapestCode": "1"
+      },
+      "derivation": [
+        "Rural DG2 standing charge (€338/yr incl. 9% VAT) + €6.67 PSO = €344.67 fixed."
+      ]
+    },
+    {
+      "id": "IE-05-EV-HOME-BOOST-WINS-Y1",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ie-cru-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "IE-EV-BOOST-0200-0500"
+      ],
+      "input": {
+        "selectedPlan": "ev",
+        "billHorizon": "year1",
+        "annualKwh": "7500",
+        "standingAnnualEur": "268.00",
+        "flatRateCents": "33.50",
+        "cashbackEur": "200",
+        "touDayRateCents": "34.50",
+        "touNightRateCents": "18.50",
+        "nightPct": "20",
+        "evBoostPct": "35"
+      },
+      "expected": {
+        "dayPct": "30",
+        "peakPct": "15",
+        "touNightTotalPct": "55",
+        "touAvgRateHc": "2675",
+        "evAvgRateHc": "2470",
+        "selectedAvgRateHc": "2470",
+        "effectiveAllInRateHc": "2570",
+        "selectedUnitCents": "185250",
+        "fixedAnnualInclCents": "27467",
+        "flatDisplayAnnualCents": "258717",
+        "touDisplayAnnualCents": "208092",
+        "evDisplayAnnualCents": "192717",
+        "selectedYear2Cents": "212717",
+        "selectedYear1Cents": "192717",
+        "selectedDisplayAnnualCents": "192717",
+        "selectedDisplayMonthlyCents": "16060",
+        "selectedExclVatCents": "195153",
+        "selectedVatCents": "17564",
+        "selectedEffectiveCashbackCents": "20000",
+        "cheapestAnnualCents": "192717",
+        "cheapestMonthlyCents": "16060",
+        "runnerUpAnnualCents": "208092",
+        "savingsVsRunnerUpCents": "15375",
+        "selectedVsCheapestCents": "0",
+        "cheapestCode": "2"
+      },
+      "derivation": [
+        "EV Home charging 35% in 02:00-05:00 @ 9.50c makes Smart EV Boost (24.70c avg) win decisively."
+      ]
+    },
+    {
+      "id": "IE-06-EV-HOME-BOOST-WINS-Y2",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ie-cru-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "IE-EV-BOOST-0200-0500"
+      ],
+      "input": {
+        "selectedPlan": "ev",
+        "billHorizon": "year2",
+        "annualKwh": "7500",
+        "standingAnnualEur": "268.00",
+        "flatRateCents": "33.50",
+        "cashbackEur": "200",
+        "touDayRateCents": "34.50",
+        "touNightRateCents": "18.50",
+        "nightPct": "20",
+        "evBoostPct": "35"
+      },
+      "expected": {
+        "dayPct": "30",
+        "peakPct": "15",
+        "touNightTotalPct": "55",
+        "touAvgRateHc": "2675",
+        "evAvgRateHc": "2470",
+        "selectedAvgRateHc": "2470",
+        "effectiveAllInRateHc": "2836",
+        "selectedUnitCents": "185250",
+        "fixedAnnualInclCents": "27467",
+        "flatDisplayAnnualCents": "278717",
+        "touDisplayAnnualCents": "228092",
+        "evDisplayAnnualCents": "212717",
+        "selectedYear2Cents": "212717",
+        "selectedYear1Cents": "192717",
+        "selectedDisplayAnnualCents": "212717",
+        "selectedDisplayMonthlyCents": "17726",
+        "selectedExclVatCents": "195153",
+        "selectedVatCents": "17564",
+        "selectedEffectiveCashbackCents": "20000",
+        "cheapestAnnualCents": "212717",
+        "cheapestMonthlyCents": "17726",
+        "runnerUpAnnualCents": "228092",
+        "savingsVsRunnerUpCents": "15375",
+        "selectedVsCheapestCents": "0",
+        "cheapestCode": "2"
+      },
+      "derivation": [
+        "EV Home ongoing Year-2 rate without €200 cashback."
+      ]
+    },
+    {
+      "id": "IE-07-ZERO-KWH-ZERO-CASHBACK-TIE",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ie-cru-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "CRU2026107-PSO-6.67"
+      ],
+      "input": {
+        "selectedPlan": "tou",
+        "billHorizon": "year1",
+        "annualKwh": "0",
+        "standingAnnualEur": "268.00",
+        "flatRateCents": "33.50",
+        "cashbackEur": "0",
+        "touDayRateCents": "34.50",
+        "touNightRateCents": "18.50",
+        "nightPct": "25",
+        "evBoostPct": "0"
+      },
+      "expected": {
+        "dayPct": "60",
+        "peakPct": "15",
+        "touNightTotalPct": "25",
+        "touAvgRateHc": "3155",
+        "evAvgRateHc": "3330",
+        "selectedAvgRateHc": "3155",
+        "effectiveAllInRateHc": "0",
+        "selectedUnitCents": "0",
+        "fixedAnnualInclCents": "27467",
+        "flatDisplayAnnualCents": "27467",
+        "touDisplayAnnualCents": "27467",
+        "evDisplayAnnualCents": "27467",
+        "selectedYear2Cents": "27467",
+        "selectedYear1Cents": "27467",
+        "selectedDisplayAnnualCents": "27467",
+        "selectedDisplayMonthlyCents": "2289",
+        "selectedExclVatCents": "25199",
+        "selectedVatCents": "2268",
+        "selectedEffectiveCashbackCents": "0",
+        "cheapestAnnualCents": "27467",
+        "cheapestMonthlyCents": "2289",
+        "runnerUpAnnualCents": "27467",
+        "savingsVsRunnerUpCents": "0",
+        "selectedVsCheapestCents": "0",
+        "cheapestCode": "3"
+      },
+      "derivation": [
+        "0 kWh with €0 cashback: all 3 plans tie exactly at €274.67 (€268 standing + €6.67 PSO), effectiveAllInRateHc=0."
+      ]
+    },
+    {
+      "id": "IE-08-ZERO-KWH-CASHBACK-FLOOR-ZERO",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ie-cru-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "YEAR1-CASHBACK-FLOOR"
+      ],
+      "input": {
+        "selectedPlan": "tou",
+        "billHorizon": "year1",
+        "annualKwh": "0",
+        "standingAnnualEur": "268.00",
+        "flatRateCents": "33.50",
+        "cashbackEur": "400",
+        "touDayRateCents": "34.50",
+        "touNightRateCents": "18.50",
+        "nightPct": "25",
+        "evBoostPct": "0"
+      },
+      "expected": {
+        "dayPct": "60",
+        "peakPct": "15",
+        "touNightTotalPct": "25",
+        "touAvgRateHc": "3155",
+        "evAvgRateHc": "3330",
+        "selectedAvgRateHc": "3155",
+        "effectiveAllInRateHc": "0",
+        "selectedUnitCents": "0",
+        "fixedAnnualInclCents": "27467",
+        "flatDisplayAnnualCents": "0",
+        "touDisplayAnnualCents": "0",
+        "evDisplayAnnualCents": "0",
+        "selectedYear2Cents": "27467",
+        "selectedYear1Cents": "0",
+        "selectedDisplayAnnualCents": "0",
+        "selectedDisplayMonthlyCents": "0",
+        "selectedExclVatCents": "25199",
+        "selectedVatCents": "2268",
+        "selectedEffectiveCashbackCents": "27467",
+        "cheapestAnnualCents": "0",
+        "cheapestMonthlyCents": "0",
+        "runnerUpAnnualCents": "0",
+        "savingsVsRunnerUpCents": "0",
+        "selectedVsCheapestCents": "0",
+        "cheapestCode": "3"
+      },
+      "derivation": [
+        "0 kWh with €400 cashback > €274.67 fixed bill floors Year-1 net bill at €0.00, while Year-2 remains €274.67."
+      ]
+    },
+    {
+      "id": "IE-09-ZERO-STANDING-PURE-PSO",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ie-cru-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "CRU2026107-PSO-6.67"
+      ],
+      "input": {
+        "selectedPlan": "tou",
+        "billHorizon": "year1",
+        "annualKwh": "4200",
+        "standingAnnualEur": "0.00",
+        "flatRateCents": "33.50",
+        "cashbackEur": "0",
+        "touDayRateCents": "34.50",
+        "touNightRateCents": "18.50",
+        "nightPct": "25",
+        "evBoostPct": "0"
+      },
+      "expected": {
+        "dayPct": "60",
+        "peakPct": "15",
+        "touNightTotalPct": "25",
+        "touAvgRateHc": "3155",
+        "evAvgRateHc": "3330",
+        "selectedAvgRateHc": "3155",
+        "effectiveAllInRateHc": "3171",
+        "selectedUnitCents": "132510",
+        "fixedAnnualInclCents": "667",
+        "flatDisplayAnnualCents": "141367",
+        "touDisplayAnnualCents": "133177",
+        "evDisplayAnnualCents": "140527",
+        "selectedYear2Cents": "133177",
+        "selectedYear1Cents": "133177",
+        "selectedDisplayAnnualCents": "133177",
+        "selectedDisplayMonthlyCents": "11098",
+        "selectedExclVatCents": "122181",
+        "selectedVatCents": "10996",
+        "selectedEffectiveCashbackCents": "0",
+        "cheapestAnnualCents": "133177",
+        "cheapestMonthlyCents": "11098",
+        "runnerUpAnnualCents": "140527",
+        "savingsVsRunnerUpCents": "7350",
+        "selectedVsCheapestCents": "0",
+        "cheapestCode": "1"
+      },
+      "derivation": [
+        "Zero standing charge isolates pure unit charges + €6.67 CRU PSO Levy."
+      ]
+    },
+    {
+      "id": "IE-10-100PCT-NIGHT-TOU-WINS",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ie-cru-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "TOU-NIGHT-100PCT"
+      ],
+      "input": {
+        "selectedPlan": "tou",
+        "billHorizon": "year1",
+        "annualKwh": "4200",
+        "standingAnnualEur": "268.00",
+        "flatRateCents": "33.50",
+        "cashbackEur": "150",
+        "touDayRateCents": "34.50",
+        "touNightRateCents": "18.50",
+        "nightPct": "100",
+        "evBoostPct": "0"
+      },
+      "expected": {
+        "dayPct": "0",
+        "peakPct": "0",
+        "touNightTotalPct": "100",
+        "touAvgRateHc": "1850",
+        "evAvgRateHc": "1950",
+        "selectedAvgRateHc": "1850",
+        "effectiveAllInRateHc": "2147",
+        "selectedUnitCents": "77700",
+        "fixedAnnualInclCents": "27467",
+        "flatDisplayAnnualCents": "153167",
+        "touDisplayAnnualCents": "90167",
+        "evDisplayAnnualCents": "94367",
+        "selectedYear2Cents": "105167",
+        "selectedYear1Cents": "90167",
+        "selectedDisplayAnnualCents": "90167",
+        "selectedDisplayMonthlyCents": "7514",
+        "selectedExclVatCents": "96483",
+        "selectedVatCents": "8684",
+        "selectedEffectiveCashbackCents": "15000",
+        "cheapestAnnualCents": "90167",
+        "cheapestMonthlyCents": "7514",
+        "runnerUpAnnualCents": "94367",
+        "savingsVsRunnerUpCents": "4200",
+        "selectedVsCheapestCents": "0",
+        "cheapestCode": "1"
+      },
+      "derivation": [
+        "100% standard night (0% EV boost): TOU (18.50c) beats EV plan (19.50c) and Flat (33.50c)."
+      ]
+    },
+    {
+      "id": "IE-11-100PCT-EV-BOOST-MAX-SAVINGS",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ie-cru-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "EV-BOOST-100PCT"
+      ],
+      "input": {
+        "selectedPlan": "ev",
+        "billHorizon": "year1",
+        "annualKwh": "4200",
+        "standingAnnualEur": "268.00",
+        "flatRateCents": "33.50",
+        "cashbackEur": "150",
+        "touDayRateCents": "34.50",
+        "touNightRateCents": "18.50",
+        "nightPct": "0",
+        "evBoostPct": "100"
+      },
+      "expected": {
+        "dayPct": "0",
+        "peakPct": "0",
+        "touNightTotalPct": "100",
+        "touAvgRateHc": "1850",
+        "evAvgRateHc": "950",
+        "selectedAvgRateHc": "950",
+        "effectiveAllInRateHc": "1247",
+        "selectedUnitCents": "39900",
+        "fixedAnnualInclCents": "27467",
+        "flatDisplayAnnualCents": "153167",
+        "touDisplayAnnualCents": "90167",
+        "evDisplayAnnualCents": "52367",
+        "selectedYear2Cents": "67367",
+        "selectedYear1Cents": "52367",
+        "selectedDisplayAnnualCents": "52367",
+        "selectedDisplayMonthlyCents": "4364",
+        "selectedExclVatCents": "61805",
+        "selectedVatCents": "5562",
+        "selectedEffectiveCashbackCents": "15000",
+        "cheapestAnnualCents": "52367",
+        "cheapestMonthlyCents": "4364",
+        "runnerUpAnnualCents": "90167",
+        "savingsVsRunnerUpCents": "37800",
+        "selectedVsCheapestCents": "0",
+        "cheapestCode": "2"
+      },
+      "derivation": [
+        "100% EV Boost (02:00-05:00 @ 9.50c): dayPct=0, peakPct=0, EV avg=9.50c vs TOU 18.50c."
+      ]
+    },
+    {
+      "id": "IE-12-90PCT-NIGHT-PEAK-CAPPED-10",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ie-cru-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "PEAK-CAP-15PCT"
+      ],
+      "input": {
+        "selectedPlan": "tou",
+        "billHorizon": "year1",
+        "annualKwh": "4200",
+        "standingAnnualEur": "268.00",
+        "flatRateCents": "33.50",
+        "cashbackEur": "150",
+        "touDayRateCents": "34.50",
+        "touNightRateCents": "18.50",
+        "nightPct": "90",
+        "evBoostPct": "0"
+      },
+      "expected": {
+        "dayPct": "0",
+        "peakPct": "10",
+        "touNightTotalPct": "90",
+        "touAvgRateHc": "2080",
+        "evAvgRateHc": "2190",
+        "selectedAvgRateHc": "2080",
+        "effectiveAllInRateHc": "2377",
+        "selectedUnitCents": "87360",
+        "fixedAnnualInclCents": "27467",
+        "flatDisplayAnnualCents": "153167",
+        "touDisplayAnnualCents": "99827",
+        "evDisplayAnnualCents": "104447",
+        "selectedYear2Cents": "114827",
+        "selectedYear1Cents": "99827",
+        "selectedDisplayAnnualCents": "99827",
+        "selectedDisplayMonthlyCents": "8319",
+        "selectedExclVatCents": "105346",
+        "selectedVatCents": "9481",
+        "selectedEffectiveCashbackCents": "15000",
+        "cheapestAnnualCents": "99827",
+        "cheapestMonthlyCents": "8319",
+        "runnerUpAnnualCents": "104447",
+        "savingsVsRunnerUpCents": "4620",
+        "selectedVsCheapestCents": "0",
+        "cheapestCode": "1"
+      },
+      "derivation": [
+        "When night+ev=90%, remaining=10% < 15% so peakPct caps at 10% and dayPct=0%."
+      ]
+    },
+    {
+      "id": "IE-13-MAX-KWH-30000-EV",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ie-cru-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "MAX-KWH-30000"
+      ],
+      "input": {
+        "selectedPlan": "ev",
+        "billHorizon": "year2",
+        "annualKwh": "30000",
+        "standingAnnualEur": "268.00",
+        "flatRateCents": "33.50",
+        "cashbackEur": "150",
+        "touDayRateCents": "34.50",
+        "touNightRateCents": "18.50",
+        "nightPct": "20",
+        "evBoostPct": "40"
+      },
+      "expected": {
+        "dayPct": "25",
+        "peakPct": "15",
+        "touNightTotalPct": "60",
+        "touAvgRateHc": "2595",
+        "evAvgRateHc": "2335",
+        "selectedAvgRateHc": "2335",
+        "effectiveAllInRateHc": "2427",
+        "selectedUnitCents": "700500",
+        "fixedAnnualInclCents": "27467",
+        "flatDisplayAnnualCents": "1032467",
+        "touDisplayAnnualCents": "805967",
+        "evDisplayAnnualCents": "727967",
+        "selectedYear2Cents": "727967",
+        "selectedYear1Cents": "712967",
+        "selectedDisplayAnnualCents": "727967",
+        "selectedDisplayMonthlyCents": "60664",
+        "selectedExclVatCents": "667860",
+        "selectedVatCents": "60107",
+        "selectedEffectiveCashbackCents": "15000",
+        "cheapestAnnualCents": "727967",
+        "cheapestMonthlyCents": "60664",
+        "runnerUpAnnualCents": "805967",
+        "savingsVsRunnerUpCents": "78000",
+        "selectedVsCheapestCents": "0",
+        "cheapestCode": "2"
+      },
+      "derivation": [
+        "Upper kWh bound (30,000 kWh/yr) BigInt precision check."
+      ]
+    },
+    {
+      "id": "IE-14-MAX-CASHBACK-400-CLIFF",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ie-cru-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "YEAR1-CASHBACK-MAX-400"
+      ],
+      "input": {
+        "selectedPlan": "tou",
+        "billHorizon": "year1",
+        "annualKwh": "4200",
+        "standingAnnualEur": "268.00",
+        "flatRateCents": "33.50",
+        "cashbackEur": "400",
+        "touDayRateCents": "34.50",
+        "touNightRateCents": "18.50",
+        "nightPct": "25",
+        "evBoostPct": "0"
+      },
+      "expected": {
+        "dayPct": "60",
+        "peakPct": "15",
+        "touNightTotalPct": "25",
+        "touAvgRateHc": "3155",
+        "evAvgRateHc": "3330",
+        "selectedAvgRateHc": "3155",
+        "effectiveAllInRateHc": "2857",
+        "selectedUnitCents": "132510",
+        "fixedAnnualInclCents": "27467",
+        "flatDisplayAnnualCents": "128167",
+        "touDisplayAnnualCents": "119977",
+        "evDisplayAnnualCents": "127327",
+        "selectedYear2Cents": "159977",
+        "selectedYear1Cents": "119977",
+        "selectedDisplayAnnualCents": "119977",
+        "selectedDisplayMonthlyCents": "9998",
+        "selectedExclVatCents": "146768",
+        "selectedVatCents": "13209",
+        "selectedEffectiveCashbackCents": "40000",
+        "cheapestAnnualCents": "119977",
+        "cheapestMonthlyCents": "9998",
+        "runnerUpAnnualCents": "127327",
+        "savingsVsRunnerUpCents": "7350",
+        "selectedVsCheapestCents": "0",
+        "cheapestCode": "1"
+      },
+      "derivation": [
+        "Maximum €400 switching credit shows full €400 Year-1 vs Year-2 cliff."
+      ]
+    },
+    {
+      "id": "IE-15-HIGH-STANDING-600-RURAL",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ie-cru-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "MAX-STANDING-600"
+      ],
+      "input": {
+        "selectedPlan": "tou",
+        "billHorizon": "year1",
+        "annualKwh": "4200",
+        "standingAnnualEur": "600.00",
+        "flatRateCents": "33.50",
+        "cashbackEur": "0",
+        "touDayRateCents": "34.50",
+        "touNightRateCents": "18.50",
+        "nightPct": "25",
+        "evBoostPct": "0"
+      },
+      "expected": {
+        "dayPct": "60",
+        "peakPct": "15",
+        "touNightTotalPct": "25",
+        "touAvgRateHc": "3155",
+        "evAvgRateHc": "3330",
+        "selectedAvgRateHc": "3155",
+        "effectiveAllInRateHc": "4599",
+        "selectedUnitCents": "132510",
+        "fixedAnnualInclCents": "60667",
+        "flatDisplayAnnualCents": "201367",
+        "touDisplayAnnualCents": "193177",
+        "evDisplayAnnualCents": "200527",
+        "selectedYear2Cents": "193177",
+        "selectedYear1Cents": "193177",
+        "selectedDisplayAnnualCents": "193177",
+        "selectedDisplayMonthlyCents": "16098",
+        "selectedExclVatCents": "177227",
+        "selectedVatCents": "15950",
+        "selectedEffectiveCashbackCents": "0",
+        "cheapestAnnualCents": "193177",
+        "cheapestMonthlyCents": "16098",
+        "runnerUpAnnualCents": "200527",
+        "savingsVsRunnerUpCents": "7350",
+        "selectedVsCheapestCents": "0",
+        "cheapestCode": "1"
+      },
+      "derivation": [
+        "Upper standing charge bound €600.00/yr + €6.67 PSO = €606.67 fixed."
+      ]
+    },
+    {
+      "id": "IE-16-EXACT-TIE-CUSTOM-RATES",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ie-cru-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "EXACT-TIE-FLAT-TOU"
+      ],
+      "input": {
+        "selectedPlan": "tou",
+        "billHorizon": "year1",
+        "annualKwh": "4200",
+        "standingAnnualEur": "268.00",
+        "flatRateCents": "31.55",
+        "cashbackEur": "0",
+        "touDayRateCents": "34.50",
+        "touNightRateCents": "18.50",
+        "nightPct": "25",
+        "evBoostPct": "0"
+      },
+      "expected": {
+        "dayPct": "60",
+        "peakPct": "15",
+        "touNightTotalPct": "25",
+        "touAvgRateHc": "3155",
+        "evAvgRateHc": "3330",
+        "selectedAvgRateHc": "3155",
+        "effectiveAllInRateHc": "3809",
+        "selectedUnitCents": "132510",
+        "fixedAnnualInclCents": "27467",
+        "flatDisplayAnnualCents": "159977",
+        "touDisplayAnnualCents": "159977",
+        "evDisplayAnnualCents": "167327",
+        "selectedYear2Cents": "159977",
+        "selectedYear1Cents": "159977",
+        "selectedDisplayAnnualCents": "159977",
+        "selectedDisplayMonthlyCents": "13331",
+        "selectedExclVatCents": "146768",
+        "selectedVatCents": "13209",
+        "selectedEffectiveCashbackCents": "0",
+        "cheapestAnnualCents": "159977",
+        "cheapestMonthlyCents": "13331",
+        "runnerUpAnnualCents": "159977",
+        "savingsVsRunnerUpCents": "0",
+        "selectedVsCheapestCents": "0",
+        "cheapestCode": "3"
+      },
+      "derivation": [
+        "When Flat rate (31.55c) equals TOU weighted average (31.55c), cheapestCode=3 (Exact Tie)."
+      ]
+    },
+    {
+      "id": "IE-17-MIN-RATES-FLOOR",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ie-cru-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "MIN-RATE-BOUNDS"
+      ],
+      "input": {
+        "selectedPlan": "tou",
+        "billHorizon": "year1",
+        "annualKwh": "4200",
+        "standingAnnualEur": "268.00",
+        "flatRateCents": "10.00",
+        "cashbackEur": "0",
+        "touDayRateCents": "10.00",
+        "touNightRateCents": "5.00",
+        "nightPct": "25",
+        "evBoostPct": "0"
+      },
+      "expected": {
+        "dayPct": "60",
+        "peakPct": "15",
+        "touNightTotalPct": "25",
+        "touAvgRateHc": "980",
+        "evAvgRateHc": "1155",
+        "selectedAvgRateHc": "980",
+        "effectiveAllInRateHc": "1634",
+        "selectedUnitCents": "41160",
+        "fixedAnnualInclCents": "27467",
+        "flatDisplayAnnualCents": "69467",
+        "touDisplayAnnualCents": "68627",
+        "evDisplayAnnualCents": "75977",
+        "selectedYear2Cents": "68627",
+        "selectedYear1Cents": "68627",
+        "selectedDisplayAnnualCents": "68627",
+        "selectedDisplayMonthlyCents": "5719",
+        "selectedExclVatCents": "62961",
+        "selectedVatCents": "5666",
+        "selectedEffectiveCashbackCents": "0",
+        "cheapestAnnualCents": "68627",
+        "cheapestMonthlyCents": "5719",
+        "runnerUpAnnualCents": "69467",
+        "savingsVsRunnerUpCents": "840",
+        "selectedVsCheapestCents": "0",
+        "cheapestCode": "1"
+      },
+      "derivation": [
+        "Minimum allowed unit rates (10.00c flat/day, 5.00c night)."
+      ]
+    },
+    {
+      "id": "IE-18-MAX-RATES-CEILING",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ie-cru-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "MAX-RATE-BOUNDS"
+      ],
+      "input": {
+        "selectedPlan": "tou",
+        "billHorizon": "year1",
+        "annualKwh": "4200",
+        "standingAnnualEur": "268.00",
+        "flatRateCents": "70.00",
+        "cashbackEur": "0",
+        "touDayRateCents": "70.00",
+        "touNightRateCents": "50.00",
+        "nightPct": "25",
+        "evBoostPct": "0"
+      },
+      "expected": {
+        "dayPct": "60",
+        "peakPct": "15",
+        "touNightTotalPct": "25",
+        "touAvgRateHc": "6605",
+        "evAvgRateHc": "6780",
+        "selectedAvgRateHc": "6605",
+        "effectiveAllInRateHc": "7259",
+        "selectedUnitCents": "277410",
+        "fixedAnnualInclCents": "27467",
+        "flatDisplayAnnualCents": "321467",
+        "touDisplayAnnualCents": "304877",
+        "evDisplayAnnualCents": "312227",
+        "selectedYear2Cents": "304877",
+        "selectedYear1Cents": "304877",
+        "selectedDisplayAnnualCents": "304877",
+        "selectedDisplayMonthlyCents": "25406",
+        "selectedExclVatCents": "279704",
+        "selectedVatCents": "25173",
+        "selectedEffectiveCashbackCents": "0",
+        "cheapestAnnualCents": "304877",
+        "cheapestMonthlyCents": "25406",
+        "runnerUpAnnualCents": "312227",
+        "savingsVsRunnerUpCents": "7350",
+        "selectedVsCheapestCents": "0",
+        "cheapestCode": "1"
+      },
+      "derivation": [
+        "Maximum allowed unit rates (70.00c flat/day, 50.00c night)."
+      ]
+    },
+    {
+      "id": "IE-19-NO-PREROUND-30000KWH",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ie-cru-2026-27",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "EXACT-SINGLE-HALF-UP"
+      ],
+      "input": {
+        "selectedPlan": "tou",
+        "billHorizon": "year1",
+        "annualKwh": "30000",
+        "standingAnnualEur": "268.00",
+        "flatRateCents": "31.56",
+        "cashbackEur": "150",
+        "touDayRateCents": "34.50",
+        "touNightRateCents": "18.52",
+        "nightPct": "25",
+        "evBoostPct": "0"
+      },
+      "expected": {
+        "dayPct": "60",
+        "peakPct": "15",
+        "touNightTotalPct": "25",
+        "touAvgRateHc": "3156",
+        "evAvgRateHc": "3331",
+        "selectedAvgRateHc": "3156",
+        "effectiveAllInRateHc": "3197",
+        "selectedUnitCents": "946650",
+        "fixedAnnualInclCents": "27467",
+        "flatDisplayAnnualCents": "959267",
+        "touDisplayAnnualCents": "959117",
+        "evDisplayAnnualCents": "1011617",
+        "selectedYear2Cents": "974117",
+        "selectedYear1Cents": "959117",
+        "selectedDisplayAnnualCents": "959117",
+        "selectedDisplayMonthlyCents": "79926",
+        "selectedExclVatCents": "893685",
+        "selectedVatCents": "80432",
+        "selectedEffectiveCashbackCents": "15000",
+        "cheapestAnnualCents": "959117",
+        "cheapestMonthlyCents": "79926",
+        "runnerUpAnnualCents": "959267",
+        "savingsVsRunnerUpCents": "150",
+        "selectedVsCheapestCents": "0",
+        "cheapestCode": "1"
+      },
+      "derivation": [
+        "Exact unrounded TOU weighted rate 31.555c beats Flat 31.56c at 30,000 kWh by €1.50 (€9,591.17 vs €9,592.67) without pre-rounding drift."
+      ]
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "basis": "IE-PWR-AMOUNT-001: Exact EUR cents parser (0.00..600.00 EUR) rejecting commas, sub-cent precision, and negatives",
+      "digits": 2,
+      "decimal": ".",
+      "signed": false,
+      "allowGrouping": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "1,200.00",
+        null
+      ],
+      "min": "0",
+      "max": "60000",
+      "extra": [
+        [
+          "268.00",
+          26800
+        ],
+        [
+          "338.50",
+          33850
+        ],
+        [
+          "600.00",
+          60000
+        ],
+        [
+          "600.01",
+          null
+        ],
+        [
+          "268.005",
+          null
+        ],
+        [
+          "-1.00",
+          null
+        ]
+      ]
+    },
+    "fields": {
+      "annualKwhField": {
+        "basis": "IE-PWR-FIELD-KWH-001: annualKwh accepts 0..30000 kWh and retracts selectedDisplayAnnualCents on invalid input",
+        "field": "annualKwh",
+        "outputId": "selectedDisplayAnnualCents",
+        "evaluationDate": "2026-10-15",
+        "valid": [
+          "4200",
+          144977
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "4200.5",
+            null
+          ],
+          [
+            "4,200",
+            null
+          ],
+          [
+            "30001",
+            null
+          ],
+          [
+            "0",
+            12467
+          ],
+          [
+            "30000",
+            958967
+          ]
+        ]
+      },
+      "standingAnnualEurField": {
+        "basis": "IE-PWR-FIELD-STANDING-001: standingAnnualEur accepts 0.00..600.00 EUR/yr",
+        "field": "standingAnnualEur",
+        "outputId": "selectedDisplayAnnualCents",
+        "evaluationDate": "2026-10-15",
+        "valid": [
+          "268.00",
+          144977
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "268.123",
+            null
+          ],
+          [
+            "600.01",
+            null
+          ],
+          [
+            "0.00",
+            118177
+          ],
+          [
+            "600.00",
+            178177
+          ]
+        ]
+      },
+      "flatRateCentsField": {
+        "basis": "IE-PWR-FIELD-FLAT-001: flatRateCents accepts 10.00..70.00 c/kWh",
+        "field": "flatRateCents",
+        "outputId": "flatDisplayAnnualCents",
+        "evaluationDate": "2026-10-15",
+        "valid": [
+          "33.50",
+          153167
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "9.99",
+            null
+          ],
+          [
+            "70.01",
+            null
+          ],
+          [
+            "33.505",
+            null
+          ],
+          [
+            "10.00",
+            54467
+          ],
+          [
+            "70.00",
+            306467
+          ]
+        ]
+      },
+      "cashbackEurField": {
+        "basis": "IE-PWR-FIELD-CASHBACK-001: cashbackEur accepts 0..400 EUR",
+        "field": "cashbackEur",
+        "outputId": "selectedDisplayAnnualCents",
+        "evaluationDate": "2026-10-15",
+        "valid": [
+          "150",
+          144977
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-10",
+            null
+          ],
+          [
+            "401",
+            null
+          ],
+          [
+            "150.5",
+            null
+          ],
+          [
+            "0",
+            159977
+          ],
+          [
+            "400",
+            119977
+          ]
+        ]
+      },
+      "nightPctField": {
+        "basis": "IE-PWR-FIELD-NIGHTPCT-001: nightPct accepts 0..100% and rejects nightPct+evBoostPct>100",
+        "field": "nightPct",
+        "outputId": "touDisplayAnnualCents",
+        "evaluationDate": "2026-10-15",
+        "valid": [
+          "25",
+          144977
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-5",
+            null
+          ],
+          [
+            "101",
+            null
+          ],
+          [
+            "25.5",
+            null
+          ],
+          [
+            "0",
+            161777
+          ],
+          [
+            "100",
+            90167
+          ]
+        ]
+      }
+    },
+    "boundaries": {
+      "planWinnerCrossover": {
+        "basis": "IE-PWR-BOUNDARY-PLAN-CROSSOVER: Load profile shifts winner across all 3 Irish plans: Daytime WFH (Flat 0) -> Standard Night (Smart TOU 1) -> EV Boost (Smart EV 2)",
+        "field": "evBoostPct",
+        "outputId": "cheapestCode",
+        "evaluationDate": "2026-10-15",
+        "before": [
+          {
+            "selectedPlan": "tou",
+            "billHorizon": "year1",
+            "annualKwh": "4200",
+            "standingAnnualEur": "268.00",
+            "flatRateCents": "33.50",
+            "cashbackEur": "150",
+            "touDayRateCents": "34.50",
+            "touNightRateCents": "18.50",
+            "nightPct": "10",
+            "evBoostPct": "0"
+          },
+          0
+        ],
+        "at": [
+          {
+            "selectedPlan": "tou",
+            "billHorizon": "year1",
+            "annualKwh": "4200",
+            "standingAnnualEur": "268.00",
+            "flatRateCents": "33.50",
+            "cashbackEur": "150",
+            "touDayRateCents": "34.50",
+            "touNightRateCents": "18.50",
+            "nightPct": "25",
+            "evBoostPct": "0"
+          },
+          1
+        ],
+        "after": [
+          {
+            "selectedPlan": "tou",
+            "billHorizon": "year1",
+            "annualKwh": "4200",
+            "standingAnnualEur": "268.00",
+            "flatRateCents": "33.50",
+            "cashbackEur": "150",
+            "touDayRateCents": "34.50",
+            "touNightRateCents": "18.50",
+            "nightPct": "20",
+            "evBoostPct": "35"
+          },
+          2
+        ]
+      },
+      "year1CashbackVsYear2Cliff": {
+        "basis": "IE-PWR-BOUNDARY-CASHBACK-CLIFF: Year-1 Welcome Cashback deducts €150 from Year-1 net bill while Year-2 Ongoing reverts to full tariff",
+        "field": "billHorizon",
+        "outputId": "selectedDisplayAnnualCents",
+        "evaluationDate": "2026-10-15",
+        "before": [
+          {
+            "selectedPlan": "tou",
+            "billHorizon": "year1",
+            "annualKwh": "4200",
+            "standingAnnualEur": "268.00",
+            "flatRateCents": "33.50",
+            "cashbackEur": "150",
+            "touDayRateCents": "34.50",
+            "touNightRateCents": "18.50",
+            "nightPct": "25",
+            "evBoostPct": "0"
+          },
+          144977
+        ],
+        "at": [
+          {
+            "selectedPlan": "tou",
+            "billHorizon": "year2",
+            "annualKwh": "4200",
+            "standingAnnualEur": "268.00",
+            "flatRateCents": "33.50",
+            "cashbackEur": "150",
+            "touDayRateCents": "34.50",
+            "touNightRateCents": "18.50",
+            "nightPct": "25",
+            "evBoostPct": "0"
+          },
+          159977
+        ],
+        "after": [
+          {
+            "selectedPlan": "tou",
+            "billHorizon": "year1",
+            "annualKwh": "0",
+            "standingAnnualEur": "268.00",
+            "flatRateCents": "33.50",
+            "cashbackEur": "400",
+            "touDayRateCents": "34.50",
+            "touNightRateCents": "18.50",
+            "nightPct": "25",
+            "evBoostPct": "0"
+          },
+          0
+        ]
+      }
+    }
+  }
+}

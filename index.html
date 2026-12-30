@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en" data-region="IE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="Ireland CRU 2026–2027 Smart Meter Electricity Plan Comparator: compare Standard 24-Hour Flat vs Smart Time-of-Use (Day/Peak/Night) vs Smart EV Boost (02:00–05:00) with Standing Charge, CRU PSO Levy (€6.67/yr), 9% VAT, and Year-1 cashback vs Year-2 ongoing rate — 100% offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ireland Smart Meter Electricity Plan Calculator (CRU 2026)">
+  <meta property="og:description" content="Compare Ireland 2026–2027 24-Hour Flat, Smart TOU (17:00–19:00 Peak), and Smart EV Boost (02:00–05:00) electricity plans with CRU PSO Levy, 9% VAT, and Year-1 cashback vs Year-2 rate 100% offline.">
+  <title>Ireland Smart Meter Electricity Plan Calculator (CRU 2026)</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="IE">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
+          <strong id="appTitle" data-text="appTitle">Ireland Smart Energy</strong>
+          <span class="region-pill" data-text="regionBadge">IE · CRU 2026–27</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Undo previous step" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Redo next step" disabled>↷</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Help &amp; Settings" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">Annual CRU PSO Levy &amp; tariff review date (1 Oct 2027) reached. Verify latest PSO levy and 9% VAT status on cru.ie and revenue.ie.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span data-text="storageRecoveryMsg">Saved settings use a newer or unreadable format. Running on safe defaults.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Reset saved data</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Unexpected error. Reset inputs or reload the page.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Reset</button>
+    </div>
+
+    <div class="workbench-grid">
+      <div class="results-col">
+        <section class="card hero-card" aria-live="polite">
+          <div class="hero-head">
+            <span id="heroLabelText" class="label" data-text="heroLabelYear1">Estimated Year-1 Net Annual Bill (After Welcome Cashback · Incl. 9% VAT)</span>
+            <span id="statusPill" class="status-pill" data-status="best">Lowest Plan</span>
+          </div>
+
+          <div class="hero-metric">
+            <output id="heroBillOut" class="num" dir="ltr">€1,449.77/yr</output>
+            <span id="heroSubOut" class="sub-metric num">€120.81/mo · €1,325.10 energy + €268.00 standing + €6.67 PSO − €150.00 cashback · Smart TOU</span>
+          </div>
+
+          <div class="compare-bars">
+            <div id="barsHeadingText" class="bars-title" data-text="barsHeadingYear1">Year-1 Net Plan Comparison (Incl. 9% VAT &amp; Cashback · Monthly Eq.)</div>
+            <div id="barRowFlat" class="bar-row">
+              <span class="bar-label" data-text="barFlatLabel">24-Hr Flat</span>
+              <div class="bar-track"><span id="barFlatFill" class="bar-fill bar-flat" style="width:100%"></span></div>
+              <strong id="barFlatVal" class="bar-val num" dir="ltr">€1,531.67/yr (€127.64/mo)</strong>
+            </div>
+            <div id="barRowTou" class="bar-row is-selected">
+              <span class="bar-label" data-text="barTouLabel">Smart TOU</span>
+              <div class="bar-track"><span id="barTouFill" class="bar-fill bar-tou" style="width:95%"></span></div>
+              <strong id="barTouVal" class="bar-val num" dir="ltr">€1,449.77/yr (€120.81/mo)</strong>
+            </div>
+            <div id="barRowEv" class="bar-row">
+              <span class="bar-label" data-text="barEvLabel">Smart EV Boost</span>
+              <div class="bar-track"><span id="barEvFill" class="bar-fill bar-ev" style="width:99%"></span></div>
+              <strong id="barEvVal" class="bar-val num" dir="ltr">€1,523.27/yr (€126.94/mo)</strong>
+            </div>
+          </div>
+
+          <div class="hero-foot-grid">
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiYear2Label">Ongoing Year-2+ Rate</span>
+              <strong id="year2Out" class="num" dir="ltr">€1,599.77/yr</strong>
+              <small id="year2Sub" class="cell-sub num">€133.31/mo · +€150.00/yr renewal jump after Yr-1 cashback</small>
+            </div>
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiAvgRateLabel">Weighted Unit / All-In</span>
+              <strong id="avgRateOut" class="num" dir="ltr">31.55c/kWh</strong>
+              <small id="avgRateSub" class="cell-sub num">All-in 34.52c/kWh · Flat 33.50c · TOU 31.55c · EV 33.30c</small>
+            </div>
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiVatPsoLabel">9% VAT &amp; CRU PSO Levy</span>
+              <strong id="vatPsoOut" class="num" dir="ltr">€132.09/yr</strong>
+              <small id="vatPsoSub" class="cell-sub num">€132.09 VAT on €1,467.68 pre-VAT · PSO €6.67/yr (€0.56/mo)</small>
+            </div>
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiSavingsLabel">Best Plan Savings</span>
+              <strong id="savingsOut" class="num" dir="ltr">−€73.50/yr</strong>
+              <small id="savingsSub" class="cell-sub num">Smart TOU saves €73.50/yr vs Smart EV Boost (€81.90/yr vs 24-Hr Flat)</small>
+            </div>
+          </div>
+
+          <p id="insightBanner" class="insight-banner"></p>
+        </section>
+
+        <section class="card actions-card">
+          <p class="statutory-bar" data-text="formulaRuleBar">Exact BigInt EUR cents (HALF_UP) · CRU 2026/27 PSO €6.67/yr · 9% Electricity VAT</p>
+          <div class="trace-meta">
+            <span data-text="traceLabel">Active ruleset:</span>
+            <code id="traceRuleVal" dir="ltr">ie-cru-2026-27 · 2026-10-01</code>
+          </div>
+
+          <button id="shareIncludeScenarioBtn" type="button" class="privacy-optin-btn" aria-pressed="false">
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span data-text="shareIncludeScenarioLabel">Include my kWh usage, unit rates &amp; # link when sharing</span>
+          </button>
+
+          <div class="action-row">
+            <button id="shareBtn" type="button" class="btn-primary">
+              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+              <span data-text="shareResultBtn">Share</span>
+            </button>
+            <button id="copySummary" type="button" class="btn-secondary">
+              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span data-text="copySummary">Copy</span>
+            </button>
+            <button id="exportCsvBtn" type="button" class="btn-ghost" data-text="exportCsvBtn">CSV</button>
+            <button id="printBtn" type="button" class="btn-ghost" data-text="printBtn">Print</button>
+            <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Reset</button>
+          </div>
+
+          <div id="copyFallbackBox" class="copy-fallback" hidden>
+            <div class="copy-fallback-head">
+              <label for="copyFallbackArea" data-text="copyManualHint">Select and copy the Ireland Smart Energy summary:</label>
+              <button id="closeCopyFallbackBtn" type="button" class="btn-ghost" data-text="close">Close</button>
+            </div>
+            <textarea id="copyFallbackArea" rows="4" readonly></textarea>
+          </div>
+
+          <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+        </section>
+      </div>
+
+      <div class="controls-col">
+        <section class="card controls-card">
+          <div class="field">
+            <span class="label" data-text="presetLabel">Irish Household Load Profiles (CRU 4,200 kWh Benchmark)</span>
+            <div class="preset-grid" role="group">
+              <button id="presetUrbanBtn" type="button" class="preset-btn" aria-pressed="true" data-text="presetUrban">Urban · 4,200</button>
+              <button id="presetWfhBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetWfh">WFH Day · 4,000</button>
+              <button id="presetRuralBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetRural">Rural · 5,200</button>
+              <button id="presetEvBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetEv">EV Home · 7,500</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label" data-text="planLabel">Selected / Current Smart Tariff</span>
+            <div class="seg-row-3" role="group">
+              <button type="button" class="seg-btn" data-selected-plan="flat" aria-pressed="false" data-text="planFlatBtn">24-Hr Flat</button>
+              <button type="button" class="seg-btn" data-selected-plan="tou" aria-pressed="true" data-text="planTouBtn">Smart TOU</button>
+              <button type="button" class="seg-btn" data-selected-plan="ev" aria-pressed="false" data-text="planEvBtn">Smart EV Boost</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label" data-text="horizonLabel">Contract Year View (Discloses Year-1 Cashback Cliff)</span>
+            <div class="seg-row-2" role="group">
+              <button type="button" class="seg-btn" data-bill-horizon="year1" aria-pressed="true" data-text="horizonY1Btn">Year 1 (After Cashback)</button>
+              <button type="button" class="seg-btn" data-bill-horizon="year2" aria-pressed="false" data-text="horizonY2Btn">Year 2+ (Ongoing Rate)</button>
+            </div>
+          </div>
+
+          <div class="usage-box">
+            <div class="num-grid">
+              <div class="field">
+                <label for="annualKwhInput" class="label" data-text="annualKwhLabel">Annual Usage (kWh/yr)</label>
+                <div class="stepper ck-ltr-field" dir="ltr">
+                  <button id="annualKwhDown" type="button" aria-label="-200 kWh annual">−200</button>
+                  <input size="1" id="annualKwhInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="30000" value="4200" dir="ltr">
+                  <button id="annualKwhUp" type="button" aria-label="+200 kWh annual">+200</button>
+                </div>
+                <small id="kwhHint" class="field-hint num">~350 kWh/mo · Split: 60% Day · 15% Peak (17–19)</small>
+              </div>
+
+              <div class="field">
+                <label for="standingAnnualInput" class="label" data-text="standingLabel">Standing Charge (€/yr incl. 9% VAT)</label>
+                <div class="stepper ck-ltr-field" dir="ltr">
+                  <button id="standingDown" type="button" aria-label="-€10 standing">−10</button>
+                  <input size="1" id="standingAnnualInput" type="text" inputmode="decimal" autocomplete="off" data-min="0.00" data-max="600.00" value="268.00" dir="ltr">
+                  <button id="standingUp" type="button" aria-label="+€10 standing">+10</button>
+                </div>
+                <small id="standingHint" class="field-hint num">Urban ~€268 · Rural ~€338 · +€6.67 PSO = €274.67/yr</small>
+              </div>
+            </div>
+
+            <div class="num-grid">
+              <div class="field">
+                <label for="flatRateInput" class="label" data-text="flatRateLabel">24-Hr Flat Rate (c/kWh incl. VAT)</label>
+                <div class="stepper ck-ltr-field" dir="ltr">
+                  <button id="flatRateDown" type="button" aria-label="-0.50c flat rate">−0.5</button>
+                  <input size="1" id="flatRateInput" type="text" inputmode="decimal" autocomplete="off" data-min="10.00" data-max="70.00" value="33.50" dir="ltr">
+                  <button id="flatRateUp" type="button" aria-label="+0.50c flat rate">+0.5</button>
+                </div>
+                <small id="flatRateHint" class="field-hint num">Single flat rate 24/7 · €1,407.00/yr unit cost</small>
+              </div>
+
+              <div class="field">
+                <label for="cashbackEurInput" class="label" data-text="cashbackLabel">Yr-1 Welcome Cashback (€)</label>
+                <div class="stepper ck-ltr-field" dir="ltr">
+                  <button id="cashbackDown" type="button" aria-label="-€25 cashback">−25</button>
+                  <input size="1" id="cashbackEurInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="400" value="150" dir="ltr">
+                  <button id="cashbackUp" type="button" aria-label="+€25 cashback">+25</button>
+                </div>
+                <small id="cashbackHint" class="field-hint num">Yr-1 only (not Yr 2+) · Applied: −€150.00</small>
+              </div>
+            </div>
+
+            <div class="num-grid">
+              <div class="field">
+                <label for="touDayRateInput" class="label" data-text="touDayLabel">Smart Day Rate (c/kWh incl. VAT)</label>
+                <div class="stepper ck-ltr-field" dir="ltr">
+                  <button id="touDayDown" type="button" aria-label="-0.50c day rate">−0.5</button>
+                  <input size="1" id="touDayRateInput" type="text" inputmode="decimal" autocomplete="off" data-min="10.00" data-max="70.00" value="34.50" dir="ltr">
+                  <button id="touDayUp" type="button" aria-label="+0.50c day rate">+0.5</button>
+                </div>
+                <small id="touDayHint" class="field-hint num">TOU Peak 17–19: 41.50c · EV Day: 36.50c · EV Peak: 43.50c</small>
+              </div>
+
+              <div class="field">
+                <label for="touNightRateInput" class="label" data-text="touNightLabel">Smart Night Rate (c/kWh incl. VAT)</label>
+                <div class="stepper ck-ltr-field" dir="ltr">
+                  <button id="touNightDown" type="button" aria-label="-0.50c night rate">−0.5</button>
+                  <input size="1" id="touNightRateInput" type="text" inputmode="decimal" autocomplete="off" data-min="5.00" data-max="50.00" value="18.50" dir="ltr">
+                  <button id="touNightUp" type="button" aria-label="+0.50c night rate">+0.5</button>
+                </div>
+                <small id="touNightHint" class="field-hint num">EV Night: 19.50c · EV Boost 02–05: 9.50c</small>
+              </div>
+            </div>
+
+            <div class="num-grid">
+              <div class="field">
+                <label for="nightPctInput" class="label" data-text="nightPctLabel">Night Share (excl. EV 02–05, %)</label>
+                <div class="stepper ck-ltr-field" dir="ltr">
+                  <button id="nightPctDown" type="button" aria-label="-5% night share">−5%</button>
+                  <input size="1" id="nightPctInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="100" value="25" dir="ltr">
+                  <button id="nightPctUp" type="button" aria-label="+5% night share">+5%</button>
+                </div>
+                <small id="nightPctHint" class="field-hint num">TOU Night total: 25% · Day: 60% · Peak 17–19: 15% (≤15% cap)</small>
+              </div>
+
+              <div class="field">
+                <label for="evBoostPctInput" class="label" data-text="evBoostPctLabel">EV Boost 02:00–05:00 Share (%)</label>
+                <div class="stepper ck-ltr-field" dir="ltr">
+                  <button id="evBoostPctDown" type="button" aria-label="-5% EV boost share">−5%</button>
+                  <input size="1" id="evBoostPctInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="100" value="0" dir="ltr">
+                  <button id="evBoostPctUp" type="button" aria-label="+5% EV boost share">+5%</button>
+                </div>
+                <small id="evBoostPctHint" class="field-hint num">Separate from Night % · 02–05 @ 9.50c · Night + EV = 25% (≤100%)</small>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help &amp; Settings</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+
+    <div class="lang-row" hidden>
+      <label for="language" data-text="language">Language</label>
+      <select id="language" aria-label="Language"></select>
+    </div>
+
+    <button id="share" type="button" class="share-top-btn">
+      <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+      <span data-text="share">Share app link</span>
+    </button>
+
+    <section class="help-section">
+      <h3 data-text="rulesHeading">Official CRU 2026/27 PSO Levy &amp; 9% Electricity VAT</h3>
+      <p data-text="rulesBody"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="scopeHeading">Smart Tariff Bands, Cashback Cliff &amp; Exclusions</h3>
+      <p data-text="scopeBody"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="disclaimerHeading">Legal Disclaimer &amp; Local Privacy</h3>
+      <p data-text="disclaimerBody"></p>
+    </section>
+
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="ie-smart-energy.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps" aria-label="Explore more apps by TaiOne">More apps by TaiOne ↗</a>
+        <a href="https://github.com/peterkuo/ie-smart-energy/issues" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a href="./LICENSE" dir="ltr">MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" data-text="undo" hidden>Undo</button>
+  </div>
+</body>
+</html>
